@@ -5,6 +5,7 @@ const { SQSClient, SendMessageCommand } = require("@aws-sdk/client-sqs");
 const https = require("https");
 const http = require("http");
 const { randomUUID } = require("crypto");
+const { CONSECUTIVE_THRESHOLD, FLAP_THRESHOLD, FLAP_WINDOW_MS, COOLDOWN_MINUTES } = require("./config");
 
 const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const ses = new SESClient({ region: process.env.AWS_SES_REGION || "af-south-1" });
@@ -17,11 +18,7 @@ const INCIDENTS_TABLE = process.env.INCIDENTS_TABLE;
 const ALERT_EMAIL     = process.env.ALERT_EMAIL;
 
 const LATENCY_THRESHOLD_MS      = 5000;
-const COOLDOWN_MINUTES          = 30;
 const SLOWDOWN_COOLDOWN_MINUTES = 60;  // longer cooldown — slowdowns can linger
-const CONSECUTIVE_THRESHOLD     = parseInt(process.env.CONSECUTIVE_THRESHOLD || "5", 10);
-const FLAP_THRESHOLD            = parseInt(process.env.FLAP_THRESHOLD || "4", 10);
-const FLAP_WINDOW_MS            = 15 * 60 * 1000;
 const MAD_BASELINE_CHECKS       = 50;  // how many recent checks to use for baseline
 const MAD_MIN_SAMPLES           = 10;  // need at least this many before flagging
 const MAD_K                     = 3;   // multiplier: flag if rt > median + k * MAD
