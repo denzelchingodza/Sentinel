@@ -19,7 +19,7 @@ const ALERT_EMAIL     = process.env.ALERT_EMAIL;
 
 const LATENCY_THRESHOLD_MS      = 5000;
 const SLOWDOWN_COOLDOWN_MINUTES = 60;  // longer cooldown — slowdowns can linger
-const MAD_BASELINE_CHECKS       = 50;  // how many recent checks to use for baseline
+const MAD_BASELINE_CHECKS       = 20;  // how many recent checks to use for baseline
 const MAD_MIN_SAMPLES           = 10;  // need at least this many before flagging
 const MAD_K                     = 3;   // multiplier: flag if rt > median + k * MAD
 const MAD_MIN_THRESHOLD_MS      = 500; // never flag unless > this (avoids noise at low latencies)
