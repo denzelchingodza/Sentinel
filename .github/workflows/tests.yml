@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Monitor logic tests
+        working-directory: lambda/functions/monitor
+        run: node monitor.test.js
+
+      - name: Digest fact tests (no AI calls)
+        working-directory: lambda/functions/api
+        env:
+          FACTS_ONLY: "1"
+        run: node digest.test.js

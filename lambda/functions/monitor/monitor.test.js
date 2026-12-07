@@ -12,10 +12,8 @@
 // We re-implement just the decision logic here so we can test it in isolation
 // without mocking the entire AWS SDK.
 
-const CONSECUTIVE_THRESHOLD = 2;
-const FLAP_THRESHOLD        = 4;
-const FLAP_WINDOW_MS        = 15 * 60 * 1000;
-const COOLDOWN_MS           = 30 * 60 * 1000;
+const { CONSECUTIVE_THRESHOLD, FLAP_THRESHOLD, COOLDOWN_MINUTES } = require("./config");
+const COOLDOWN_MS = COOLDOWN_MINUTES * 60 * 1000;
 
 /**
  * Core decision function extracted from the handler.
